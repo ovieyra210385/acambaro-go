@@ -59,7 +59,7 @@ export function CookieConsent() {
               }
               onChange={(e) => setAnalytics(e.target.checked)}
             />{" "}
-            Analítica, proporcionada por Lovable
+            Analítica del sitio
           </label>
           <p className="small">
             Si tu navegador indica Control de Privacidad Global, respetamos esa señal.

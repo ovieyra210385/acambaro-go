@@ -1,35 +1,6 @@
-<!-- LOVABLE:BEGIN -->
-> [!IMPORTANT]
-> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
-> published git history — force pushing, or rebasing/amending/squashing commits
-> that are already pushed — as it rewrites history on Lovable's side and the
-> user will likely lose their project history.
->
-> Commits you push to the connected branch sync back to Lovable and show up in
-> the editor, so keep the branch in a working state.
+# Project architecture
 
-## What Lovable manages
-
-Rules outside this block are the project's own. Change the pieces below in
-Lovable, not by hand. With the [Lovable MCP](https://mcp.lovable.dev)
-connected, `send_message` asks Lovable to do it; otherwise ask the user to
-use the editor.
-
-- **Database.** Do not add or edit `supabase/migrations/` or `drizzle/`.
-  Ask Lovable to change the schema.
-- **Generated files.** Do not edit a file whose header says it is automatically
-  generated.
-- **AI gateway.** Keep model calls on Lovable's gateway, and keep
-  `LOVABLE_API_KEY` out of browser code.
-- **Connectors.** Lovable provides native connectors. `list_connectors` shows
-  which are enabled; `get_connector_setup_url` only returns the dashboard link. When a
-  connector is enabled, calls go through the connector gateway and need
-  `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
-  own key and store it in Secrets.
-- **Secrets.** Lovable manages them. Do not put secret values in the repo.
-<!-- LOVABLE:END -->
-
-## Project architecture
-- Use TanStack Start file routes with shared layout in __root; this keeps navigation and legal pages server-rendered.
-- Store public form submissions only through validated server functions into private Lovable Cloud tables; visitors must never read submitted data.
-- Keep brand tokens in styles.css and CDN media pointers in src/assets so presentation stays consistent and binary files stay out of Git.
+- Use TanStack Start file routes with shared layout in `__root`; this keeps navigation and legal pages server-rendered.
+- Store public form submissions only through validated server functions into the private Supabase table `public.contact_submissions`; visitors must never read submitted data. Send owner notifications server-side through Resend (`RESEND_API_KEY`).
+- Keep brand tokens in `src/styles.css` and static media in `public/images/` so presentation stays consistent and independent of external CDNs.
+- Keep secrets out of the repository; configure all environment variables in `.env` (local) or Vercel Project Settings.

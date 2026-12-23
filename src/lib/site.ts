@@ -6,14 +6,17 @@ const envSiteUrl =
         ? `https://${process.env["VERCEL_PROJECT_PRODUCTION_URL"]}`
         : undefined)
     : undefined) ||
-  "https://acambaro-go.lovable.app";
+  "https://acambaro-go.vercel.app";
 
 export const siteUrl = envSiteUrl.replace(/\/+$/, "");
 export const shareImage = `${siteUrl}/og.png`;
 
 export const site = {
   name: "Acámbaro Go",
-  appUrl: "https://acambaro-2-go.lovable.app",
+  appUrl: (import.meta.env["VITE_APP_URL"] || "https://acambaro-2-go.lovable.app").replace(
+    /\/+$/,
+    "",
+  ),
   whatsapp: "5214172123609",
   phoneDisplay: "417 212 3609",
   facebook: "https://www.facebook.com/acambarogo",

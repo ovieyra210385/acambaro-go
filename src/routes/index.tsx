@@ -29,12 +29,6 @@ import {
   UserCheck,
   Wallet,
 } from "lucide-react";
-import hero from "@/assets/hero.jpeg.asset.json";
-import errands from "@/assets/mandados.jpeg.asset.json";
-import shops from "@/assets/locales.jpeg.asset.json";
-import riders from "@/assets/repartidores.jpeg.asset.json";
-import taxi from "@/assets/mototaxi.jpeg.asset.json";
-import family from "@/assets/familia.jpeg.asset.json";
 import { business, pageHead, shareImage, site, siteUrl, waLink, zones } from "@/lib/site";
 import { RegistrationForm } from "@/components/registration-form";
 import type { FormType } from "@/lib/forms";
@@ -135,7 +129,7 @@ function Home() {
           <div className="hero-visual">
             <div className="hero-photo">
               <img
-                src={hero.url}
+                src="/images/hero.jpeg"
                 alt="Repartidor entregando un pedido a una vecina en una calle de pueblo mexicano"
                 fetchPriority="high"
               />
@@ -240,7 +234,7 @@ function Home() {
             <img
               loading="lazy"
               decoding="async"
-              src={family.url}
+              src="/images/familia.jpeg"
               alt="Familia compartiendo comida y consultando su pedido"
             />
           </div>
@@ -321,7 +315,7 @@ function Home() {
           <img
             loading="lazy"
             decoding="async"
-            src={errands.url}
+            src="/images/mandados.jpeg"
             alt="Repartidor con compras y mandados en una calle mexicana"
           />
           <span className="image-caption">Del mercado a tu casa. Así de local.</span>
@@ -332,7 +326,7 @@ function Home() {
           <div className="split-section">
             <div className="editorial-image">
               <img
-                src={shops.url}
+                src="/images/locales.jpeg"
                 loading="lazy"
                 decoding="async"
                 alt="Una cocinera preparando un pedido en su fonda"
@@ -490,7 +484,7 @@ function Home() {
         </div>
         <div className="editorial-image">
           <img
-            src={riders.url}
+            src="/images/repartidores.jpeg"
             loading="lazy"
             decoding="async"
             alt="Repartidor junto a su motocicleta y caja de entrega"
@@ -676,7 +670,7 @@ function Home() {
           >
             Todo lo que ya puedes hacer hoy desde tu navegador en{" "}
             <a href={site.appUrl} target="_blank" rel="noreferrer" className="inline-link">
-              acambaro-2-go.lovable.app
+              {site.appUrl.replace(/^https?:\/\//, "")}
             </a>
             . Pagos en efectivo y transferencia (tarjeta próximamente).
           </Intro>
@@ -783,7 +777,7 @@ function Home() {
         <div className="coming-grid">
           <article className="taxi-card">
             <img
-              src={taxi.url}
+              src="/images/mototaxi.jpeg"
               loading="lazy"
               decoding="async"
               alt="Ilustración del futuro servicio de moto-taxi"
@@ -906,7 +900,7 @@ function Home() {
           {[
             [
               "¿Cómo hago mi pedido?",
-              "Puedes pedir en la app web (acambaro-2-go.lovable.app) o escribirnos por WhatsApp para consultar el local y la disponibilidad. Este sitio informativo no cobra pedidos. Google Play y App Store están próximamente.",
+              `Puedes pedir en la app web (${site.appUrl.replace(/^https?:\/\//, "")}) o escribirnos por WhatsApp para consultar el local y la disponibilidad. Este sitio informativo no cobra pedidos. Google Play y App Store están próximamente.`,
             ],
             [
               "¿Cuánto cuesta el envío?",

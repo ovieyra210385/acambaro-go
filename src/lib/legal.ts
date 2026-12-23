@@ -37,7 +37,7 @@ export const legalContent: Record<
       ],
       [
         "Con quién se comparte",
-        `Solo se comparten los datos necesarios con el local, repartidor o conductor que atienda tu pedido o viaje, y con los proveedores que permiten operar el servicio. La ubicación no se vende ni se comparte para publicidad. Podrán existir transferencias requeridas por autoridades o permitidas sin consentimiento por la ley. Las solicitudes del sitio se guardan en Lovable Cloud y generan una notificación al responsable para atenderlas. Si escribes por WhatsApp o Facebook, esas empresas tratan tus datos según sus propias políticas.`,
+        `Solo se comparten los datos necesarios con el local, repartidor o conductor que atienda tu pedido o viaje, y con los proveedores que permiten operar el servicio. La ubicación no se vende ni se comparte para publicidad. Podrán existir transferencias requeridas por autoridades o permitidas sin consentimiento por la ley. Las solicitudes del sitio se guardan en nuestra base de datos en Supabase y generan una notificación por correo al responsable para atenderlas. Si escribes por WhatsApp o Facebook, esas empresas tratan tus datos según sus propias políticas.`,
       ],
       [
         "Conservación y seguridad",
@@ -49,7 +49,7 @@ export const legalContent: Record<
       ],
       [
         "Analítica del sitio",
-        "Contamos estadísticas básicas de todas las visitas: páginas visitadas, tiempo en página, velocidad y errores, independientemente de la elección en el aviso. Esta medición no usa cookies ni identifica a las personas. Lovable recoge estos datos para nosotros; su política de privacidad, https://lovable.dev/privacy, explica cómo los trata. Se registran también origen de la visita, país, navegador, sistema operativo y tipo de dispositivo. Los datos detallados se conservan 90 días y los resúmenes diarios un año.",
+        "Contamos estadísticas básicas de todas las visitas: páginas visitadas, tiempo en página, velocidad y errores, independientemente de la elección en el aviso. Esta medición no usa cookies ni identifica a las personas. Se registran también origen de la visita, país, navegador, sistema operativo y tipo de dispositivo. Los datos detallados se conservan 90 días y los resúmenes diarios un año.",
       ],
       [
         "Tus elecciones de medición",
