@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Use TanStack Start file routes with shared layout in __root; this keeps navigation and legal pages server-rendered.
+- Store public form submissions only through validated server functions into private Lovable Cloud tables; visitors must never read submitted data.
+- Keep brand tokens in styles.css and CDN media pointers in src/assets so presentation stays consistent and binary files stay out of Git.
