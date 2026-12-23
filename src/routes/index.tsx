@@ -782,13 +782,11 @@ function Home() {
           <div>
             <span className="eyebrow">AQUÍ ESTAMOS</span>
             <h2>
-              Hagamos que lo local
-              <br />
+              Hagamos que lo local <br />
               llegue más lejos.
             </h2>
             <p>
-              Si eres cliente, tienes un negocio o quieres repartir,
-              <br />
+              Si eres cliente, tienes un negocio o quieres repartir, <br />
               nos dará gusto conocerte.
             </p>
             <div className="contact-links">
