@@ -23,6 +23,11 @@ import {
   Sparkles,
   LocateFixed,
   Facebook,
+  BellRing,
+  BarChart3,
+  Ticket,
+  UserCheck,
+  Wallet,
 } from "lucide-react";
 import hero from "@/assets/hero.jpeg.asset.json";
 import errands from "@/assets/mandados.jpeg.asset.json";
@@ -36,12 +41,13 @@ import type { FormType } from "@/lib/forms";
 const localBusiness = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
+  "@id": siteUrl,
   name: site.name,
   description: "Pedidos a locales, comida a domicilio y mandados en Acámbaro, Guanajuato.",
   url: siteUrl,
   image: shareImage,
-  logo: `${siteUrl}/favicon.png`,
-  telephone: "+524172123609",
+  logo: `${siteUrl}/logo-icon.png`,
+  telephone: "+52 417 212 3609",
   sameAs: [site.facebook],
   legalName: business.legalName,
   email: business.email,
@@ -635,7 +641,7 @@ function Home() {
               [
                 Navigation,
                 "Seguimiento",
-                "Seguimiento y calificaciones previstos para la app; no disponibles en este sitio.",
+                "Seguimiento GPS en vivo y calificaciones disponibles en la app; no se rastrea en este sitio.",
               ],
               [
                 MessageCircle,
@@ -656,6 +662,118 @@ function Home() {
           <p className="small">
             Canal de reportes: WhatsApp 417 212 3609. Si hay una emergencia, llama al 911.
           </p>
+        </div>
+      </section>
+      <section id="la-app" className="app-section">
+        <div className="container">
+          <Intro
+            tag="YA EN LÍNEA"
+            title={
+              <>
+                Conoce <em>la app</em> de Acámbaro Go.
+              </>
+            }
+          >
+            Todo lo que ya puedes hacer hoy desde tu navegador en{" "}
+            <a href={site.appUrl} target="_blank" rel="noreferrer" className="inline-link">
+              acambaro-2-go.lovable.app
+            </a>
+            . Pagos en efectivo y transferencia (tarjeta próximamente).
+          </Intro>
+          <div className="app-grid">
+            <article className="app-card">
+              <div className="app-card-head">
+                <span className="icon-box">
+                  <UserCheck size={24} />
+                </span>
+                <h3>Para clientes</h3>
+              </div>
+              <ul className="check-list">
+                <li>
+                  <Check />
+                  Cuenta de usuario, catálogo de locales, menú y carrito
+                </li>
+                <li>
+                  <Check />
+                  Mandados con descripción libre
+                </li>
+                <li>
+                  <Check />
+                  Seguimiento GPS en vivo, historial de pedidos y calificaciones
+                </li>
+                <li>
+                  <Check />
+                  <span>
+                    <Ticket className="inline-icon" size={14} /> <strong>Rasca y Gana:</strong>{" "}
+                    cupones de descuento en horas de menor demanda
+                  </span>
+                </li>
+              </ul>
+            </article>
+            <article className="app-card">
+              <div className="app-card-head">
+                <span className="icon-box">
+                  <BellRing size={24} />
+                </span>
+                <h3>Para locales</h3>
+              </div>
+              <ul className="check-list">
+                <li>
+                  <Check />
+                  Panel propio con pedidos nuevos y alerta de sonido
+                </li>
+                <li>
+                  <Check />
+                  Menú autogestionado y control de disponibilidad
+                </li>
+                <li>
+                  <Check />
+                  <span>
+                    <Wallet className="inline-icon" size={14} /> Saldo y retiros a cuenta CLABE con
+                    corte semanal
+                  </span>
+                </li>
+              </ul>
+            </article>
+            <article className="app-card">
+              <div className="app-card-head">
+                <span className="icon-box">
+                  <BarChart3 size={24} />
+                </span>
+                <h3>Para repartidores</h3>
+              </div>
+              <ul className="check-list">
+                <li>
+                  <Check />
+                  Panel dedicado con ganancias claras
+                </li>
+                <li>
+                  <Check />
+                  Métricas e historial de entregas realizadas
+                </li>
+                <li>
+                  <Check />
+                  Seguimiento GPS activo únicamente durante el pedido
+                </li>
+              </ul>
+            </article>
+          </div>
+          <div className="app-cta-bar">
+            <a className="btn btn-primary" href={site.appUrl} target="_blank" rel="noreferrer">
+              Abre la app
+              <ArrowUpRight size={18} />
+            </a>
+            <div className="app-stores app-stores-inline">
+              <span>
+                <Smartphone size={18} />
+                Google Play · Próximamente
+              </span>
+              <span>
+                <Smartphone size={18} />
+                App Store · Próximamente
+              </span>
+            </div>
+          </div>
         </div>
       </section>
       <section id="proximamente" className="section container">
@@ -686,23 +804,61 @@ function Home() {
             </div>
           </article>
           <article className="plus-card">
-            <span className="coming-badge">MUY PRONTO</span>
-            <Sparkles size={45} />
+            <span className="coming-badge">PRÓXIMAMENTE</span>
+            <Sparkles size={40} />
             <h3>
               Acámbaro Go <em>Plus</em>
             </h3>
-            <p>Una membresía que estamos preparando para nuestra comunidad.</p>
-            <p className="small">Aún no disponible. Te avisaremos cuando esté lista.</p>
-            <div className="app-stores">
-              <span>
-                <Smartphone size={18} />
-                Google Play · Próximamente
-              </span>
-              <span>
-                <Smartphone size={18} />
-                App Store · Próximamente
-              </span>
+            <div className="plus-price">
+              <strong>
+                $99 <small>MXN / mes</small>
+              </strong>
+              <span>o $990 MXN / año · IVA incluido</span>
             </div>
+            <ul className="check-list plus-benefits">
+              <li>
+                <Check />
+                <span>
+                  4 envíos gratis al mes en Zona 1 y Zona 2; en Zona 3 pagas solo la diferencia.
+                  Compra mínima de $120 MXN. No acumulables; vencen al renovar.
+                </span>
+              </li>
+              <li>
+                <Check />
+                <span>Cuota de servicio $0 en todos tus pedidos.</span>
+              </li>
+              <li>
+                <Check />
+                <span>Prioridad de asignación en horas pico.</span>
+              </li>
+              <li>
+                <Check />
+                <span>Cupones exclusivos Rasca y Gana para miembros.</span>
+              </li>
+              <li>
+                <Check />
+                <span>Soporte prioritario por WhatsApp.</span>
+              </li>
+              <li>
+                <Check />
+                <span>
+                  Cancelación en cualquier momento; el beneficio sigue hasta el fin del periodo
+                  pagado.
+                </span>
+              </li>
+            </ul>
+            <a
+              className="btn btn-primary plus-cta"
+              href={waLink("Hola, quiero unirme a la lista de espera de Acámbaro Go Plus.")}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Lista de espera por WhatsApp
+              <ArrowUpRight size={17} />
+            </a>
+            <p className="small plus-note">
+              Aún no disponible. Se activará cuando confirmemos el lanzamiento.
+            </p>
           </article>
         </div>
       </section>
@@ -750,7 +906,7 @@ function Home() {
           {[
             [
               "¿Cómo hago mi pedido?",
-              "Escríbenos por WhatsApp para consultar el local y la disponibilidad. Se confirma el pedido y su total por ese canal; este sitio no cobra pedidos. Los enlaces de descarga de la app están próximamente.",
+              "Puedes pedir en la app web (acambaro-2-go.lovable.app) o escribirnos por WhatsApp para consultar el local y la disponibilidad. Este sitio informativo no cobra pedidos. Google Play y App Store están próximamente.",
             ],
             [
               "¿Cuánto cuesta el envío?",

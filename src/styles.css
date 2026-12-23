@@ -109,6 +109,44 @@
 .contact-links a{min-height:44px}
 .contact-section .eyebrow,.contact-links svg,.service-card>svg,.delivery-chip svg,.promise-grid svg{color:oklch(.76 .15 60)}
 .legal-note a{text-decoration:underline}
-@media(max-width:520px){.header-cta svg{display:none}.brand{font-size:18px}}
+@media(max-width:520px){.header-cta svg{display:none}.brand{font-size:18px}.brand img{width:34px;height:34px}.footer-bottom{padding-bottom:84px}.registration-form>label{min-width:0}}
 @media(max-width:380px){.header-cta{display:none}.mobile-toggle{margin-left:auto}.container{padding-left:18px;padding-right:18px}.hero-buttons{flex-direction:column}.hero h1{font-size:46px}}
 .zone-list{margin:20px 0}.zone-list details{border-bottom:1px solid var(--border)}.zone-list summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;cursor:pointer;list-style:none;font-size:14px;font-weight:600}.zone-list summary::-webkit-details-marker{display:none}.zone-list details[open] summary svg{transform:rotate(180deg)}.zone-list p{font-size:13px;color:var(--muted-foreground);padding-bottom:10px}.zone-list ul{list-style:none;padding:0 0 14px;margin:0;display:flex;flex-wrap:wrap;gap:6px}.zone-list li{font-size:12px;background:var(--background);border:1px solid var(--border);border-radius:100px;padding:4px 10px}
+
+/* Logo completo sin recorte en encabezado y pie */
+body{overflow-x:clip}
+.brand img{width:42px;height:42px;object-fit:contain;object-position:center;clip-path:none;transform:none;flex-shrink:0}
+.footer-grid .brand img{width:40px;height:40px}
+.main-nav{gap:18px}
+@media(max-width:1200px){.site-header .header-inner{gap:15px}.header-cta{margin-left:auto}.mobile-toggle{display:grid;place-items:center;width:44px;height:44px}.main-nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;background:var(--background);padding:14px 22px;box-shadow:0 15px 20px var(--shadow)}.main-nav.is-open{display:flex}.main-nav a{font-size:15px;padding:12px 0;width:100%}}
+
+/* Sección La app */
+.app-section{background:var(--background);padding:76px 0;border-bottom:1px solid var(--border)}
+.inline-link{color:var(--brand-bright);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.inline-icon{display:inline-block;vertical-align:-2px;color:var(--primary)}
+.app-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.app-card{background:var(--cream);border:1px solid var(--border);border-radius:15px;padding:26px}
+.app-card-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.app-card-head h3{font-size:17px;color:var(--brand);letter-spacing:-.3px}
+.app-card .check-list{margin:0}
+.app-cta-bar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:18px;margin-top:34px}
+.app-stores-inline{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.app-stores-inline span{white-space:nowrap}
+
+/* Tarjeta Acámbaro Go Plus */
+.plus-card{gap:10px;justify-content:flex-start}
+.plus-card>svg{margin:10px 0 2px}
+.plus-card h3{margin:0}
+.plus-price{display:flex;flex-direction:column;gap:2px;margin:4px 0 8px}
+.plus-price strong{font-size:32px;line-height:1.1;color:var(--brand);letter-spacing:-1px}
+.plus-price strong small{font-size:14px;font-weight:500;color:var(--muted-foreground);letter-spacing:0}
+.plus-price span{font-size:13px;color:var(--muted-foreground)}
+.plus-benefits{margin:8px 0 16px;gap:10px}
+.plus-cta{width:100%;margin-top:auto}
+.plus-note{margin:4px 0 0!important}
+
+/* Ajustes responsive */
+.registration-form>label{min-width:0}
+.whatsapp-floating{bottom:max(18px,env(safe-area-inset-bottom))}
+@media(max-width:900px){.app-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.app-section{padding:52px 0}.app-cta-bar{flex-direction:column;align-items:stretch}.app-stores-inline{flex-direction:column}.app-stores-inline span{justify-content:center}}

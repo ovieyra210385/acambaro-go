@@ -1,8 +1,19 @@
-export const siteUrl = "https://acambaro-go.lovable.app";
+const envSiteUrl =
+  import.meta.env["VITE_SITE_URL"] ||
+  (typeof process !== "undefined"
+    ? process.env["SITE_URL"] ||
+      (process.env["VERCEL_PROJECT_PRODUCTION_URL"]
+        ? `https://${process.env["VERCEL_PROJECT_PRODUCTION_URL"]}`
+        : undefined)
+    : undefined) ||
+  "https://acambaro-go.lovable.app";
+
+export const siteUrl = envSiteUrl.replace(/\/+$/, "");
 export const shareImage = `${siteUrl}/og.png`;
 
 export const site = {
   name: "Acámbaro Go",
+  appUrl: "https://acambaro-2-go.lovable.app",
   whatsapp: "5214172123609",
   phoneDisplay: "417 212 3609",
   facebook: "https://www.facebook.com/acambarogo",
@@ -127,7 +138,10 @@ export function pageHead(title: string, description: string, path = "/") {
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "Acámbaro Go: lo local, a tu puerta" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: fullTitle },
+      { name: "twitter:description", content: description },
       { name: "twitter:image", content: shareImage },
+      { name: "twitter:image:alt", content: "Acámbaro Go: lo local, a tu puerta" },
     ],
     links: [{ rel: "canonical", href: url }],
   };

@@ -4,6 +4,7 @@ const wa = `WhatsApp ${site.phoneDisplay}`;
 const responsible = `${business.legalName} (RFC ${business.rfc}), que opera Acámbaro Go`;
 const address = business.legalAddress;
 const privacyChannel = `el correo ${business.email}`;
+const responsibleFooter = `Responsable: ${business.legalName}, ${business.legalAddress}. Correo: ${business.email}.`;
 const invoicing = `El local factura el producto. ${business.legalName} factura el envío y la cuota de servicio: solicítalo al correo ${business.email} con tu RFC, razón social, régimen fiscal, uso de CFDI y correo de envío. La factura se emite en un plazo de 5 días hábiles, dentro del mismo mes de la compra, así que pídela con tiempo.`;
 const rates = `${zones.map((z) => `${z.name}: ${z.price}`).join("; ")} (la Zona 3 se cotiza según distancia antes de confirmar)`;
 const errands =
@@ -139,7 +140,7 @@ export const legalContent: Record<
       ],
       [
         "Datos, baja y cambios",
-        `Los datos de clientes se usan únicamente para atender pedidos, sin publicidad no autorizada. La baja y la cancelación de servicios opcionales se solicitan por ${wa}. Los cambios se comunican antes de aplicarse. Aplica la legislación mexicana y la jurisdicción de Guanajuato.`,
+        `Los datos de clientes se usan únicamente para atender pedidos, sin publicidad no autorizada. La baja y la cancelación de servicios opcionales se solicitan por ${wa}. Los cambios se comunican antes de aplicarse. Aplica la legislación mexicana y la jurisdicción de Guanajuato. ${responsibleFooter}`,
       ],
     ],
   },
@@ -170,7 +171,7 @@ export const legalContent: Record<
       ],
       [
         "Baja y aclaraciones",
-        `Fraude, violencia, incumplimientos graves de seguridad o manejo indebido de datos pueden motivar revisión y baja, con oportunidad de aclarar. Puedes darte de baja cuando quieras por ${wa}, sin perder pagos ya generados. Aplica la legislación mexicana y la jurisdicción de Guanajuato.`,
+        `Fraude, violencia, incumplimientos graves de seguridad o manejo indebido de datos pueden motivar revisión y baja, con oportunidad de aclarar. Puedes darte de baja cuando quieras por ${wa}, sin perder pagos ya generados. Aplica la legislación mexicana y la jurisdicción de Guanajuato. ${responsibleFooter}`,
       ],
     ],
   },
@@ -201,7 +202,7 @@ export const legalContent: Record<
       ],
       [
         "Reclamos y seguimiento",
-        `Atención: ${responsible}. ${wa} o ${business.email}, ${business.hours.toLowerCase()}. Cada reclamo se atiende según sus circunstancias y la Ley Federal de Protección al Consumidor; también puedes acudir a la PROFECO. ${invoicing}`,
+        `Atención: ${responsible}. Domicilio: ${address}. ${wa} o ${business.email}, ${business.hours.toLowerCase()}. Cada reclamo se atiende según sus circunstancias y la Ley Federal de Protección al Consumidor; también puedes acudir a la PROFECO. ${invoicing}`,
       ],
     ],
   },
@@ -236,7 +237,7 @@ export const legalContent: Record<
       ],
       [
         "Ayuda y legislación",
-        `En una emergencia llama al 911. Dudas y reportes: ${wa}. Se aplica la legislación mexicana y la jurisdicción competente en Guanajuato.`,
+        `En una emergencia llama al 911. Dudas y reportes: ${wa}. Se aplica la legislación mexicana y la jurisdicción competente en Guanajuato. ${responsibleFooter}`,
       ],
     ],
   },

@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X, MapPin, ArrowUpRight, MessageCircle, Facebook } from "lucide-react";
-import logo from "@/assets/logo.jpeg.asset.json";
 import { site, business, waLink, legalLinks } from "@/lib/site";
 import { RegistrationForm } from "./registration-form";
 const nav: [string, string][] = [
   ["como-funciona", "Cómo funciona"],
+  ["la-app", "La app"],
   ["locales", "Para locales"],
   ["repartidores", "Repartidores"],
   ["tarifas", "Tarifas"],
@@ -20,7 +20,7 @@ export function SiteHeader() {
       <header className="site-header">
         <div className="container header-inner">
           <Link to="/" className="brand" aria-label="Acámbaro Go, inicio">
-            <img src={logo.url} alt="" />
+            <img src="/logo-icon.png" alt="Acámbaro Go" width={42} height={42} />
             <span>
               Acámbaro <b>Go</b>
             </span>
@@ -57,7 +57,7 @@ export function SiteFooter() {
         <div className="container footer-grid">
           <div>
             <Link to="/" className="brand">
-              <img src={logo.url} alt="" />
+              <img src="/logo-icon.png" alt="Acámbaro Go" width={40} height={40} />
               <span>
                 Acámbaro <b>Go</b>
               </span>
