@@ -1,7 +1,5 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
-import { useMutation } from "@tanstack/react-query";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import {
@@ -11,7 +9,6 @@ import {
   SelectContent,
   SelectItem,
 } from "@/components/ui/select";
-import { submitForm } from "@/lib/forms.functions";
 import { formSchema, type FormType } from "@/lib/forms";
 import { waLink } from "@/lib/site";
 const titles = {
@@ -48,8 +45,7 @@ const fields: Record<FormType, [string, string, string][]> = {
   ],
 };
 export function RegistrationForm({ type, onClose }: { type: FormType; onClose: () => void }) {
-  const save = useServerFn(submitForm);
-  const mutation = useMutation({ mutationFn: save });
+  const [isPending, setIsPending] = useState(false);
   const [error, setError] = useState("");
   const [choices, setChoices] = useState({ license: "", helmet: "" });
   const [success, setSuccess] = useState(false);
@@ -84,16 +80,33 @@ export function RegistrationForm({ type, onClose }: { type: FormType; onClose: (
         : []),
       ...(type === "contacto" ? [`Mensaje: ${String(all["message"] ?? "")}`] : []),
     ].join("\n");
+    setIsPending(true);
     try {
-      const result = await mutation.mutateAsync({ data: parsed.data });
-      if (result.ok) setSuccess(true);
-      else {
+      const response = await fetch("/api/forms", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(parsed.data),
+      });
+      const result = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        error?: string;
+      } | null;
+      if (response.ok && result?.ok) {
+        setSuccess(true);
+      } else {
+        console.error("[registration-form] Envío rechazado por el servidor", {
+          status: response.status,
+          body: result,
+        });
         setError("No se guardó tu solicitud. Intenta de nuevo o mándala por WhatsApp.");
         setFallback(waLink(message));
       }
-    } catch {
+    } catch (err) {
+      console.error("[registration-form] Error al enviar solicitud", err);
       setError("No se pudo enviar. Revisa tu conexión, intenta de nuevo o mándala por WhatsApp.");
       setFallback(waLink(message));
+    } finally {
+      setIsPending(false);
     }
   }
   return (
@@ -188,8 +201,8 @@ export function RegistrationForm({ type, onClose }: { type: FormType; onClose: (
                 Enviar por WhatsApp
               </a>
             )}
-            <button className="btn btn-primary" disabled={mutation.isPending}>
-              {mutation.isPending ? "Guardando…" : "Enviar solicitud"}
+            <button className="btn btn-primary" disabled={isPending}>
+              {isPending ? "Guardando…" : "Enviar solicitud"}
               <ArrowRight size={17} />
             </button>
           </form>
