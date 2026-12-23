@@ -1,6 +1,6 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { legalContent } from "@/lib/legal";
-import { pageHead, site, waLink } from "@/lib/site";
+import { business, pageHead, site, waLink } from "@/lib/site";
 export const Route = createFileRoute("/legal/$slug")({
   loader: ({ params }) => {
     const content = legalContent[params.slug];
@@ -44,8 +44,7 @@ function LegalPage() {
         </section>
       ))}
       <p className="legal-note">
-        Versión preliminar, actualizada el 23 de diciembre de 2026. Se completará con los datos del
-        responsable antes del lanzamiento de la app. Dudas:{" "}
+        Última actualización: 23 de diciembre de 2026. Dudas: {business.email} o{" "}
         <a href={waLink()} target="_blank" rel="noreferrer">
           WhatsApp {site.phoneDisplay}
         </a>

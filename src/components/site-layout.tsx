@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X, MapPin, ArrowUpRight, MessageCircle, Facebook } from "lucide-react";
 import logo from "@/assets/logo.jpeg.asset.json";
-import { site, pending, waLink, legalLinks } from "@/lib/site";
+import { site, business, waLink, legalLinks } from "@/lib/site";
 import { RegistrationForm } from "./registration-form";
 const nav: [string, string][] = [
   ["como-funciona", "Cómo funciona"],
@@ -100,8 +100,8 @@ export function SiteFooter() {
               WhatsApp: {site.phoneDisplay}
               <ArrowUpRight size={15} />
             </a>
-            {pending.contactEmail && <p>{pending.contactEmail}</p>}
-            {pending.hours && <p>{pending.hours}</p>}
+            <a href={`mailto:${business.email}`}>{business.email}</a>
+            <p>{business.hours}</p>
             <a href={site.facebook} target="_blank" rel="noreferrer">
               <Facebook size={17} />
               Facebook
@@ -109,7 +109,10 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="container footer-bottom">
-          <span>© {new Date().getFullYear()} Acámbaro Go. Todos los derechos reservados.</span>
+          <span>
+            © {new Date().getFullYear()} Acámbaro Go. Operado por {business.legalName}. Todos los
+            derechos reservados.
+          </span>
           <span>
             Hecho para nuestra comunidad <span className="heart">♥</span>
           </span>

@@ -30,7 +30,7 @@ import shops from "@/assets/locales.jpeg.asset.json";
 import riders from "@/assets/repartidores.jpeg.asset.json";
 import taxi from "@/assets/mototaxi.jpeg.asset.json";
 import family from "@/assets/familia.jpeg.asset.json";
-import { pageHead, pending, shareImage, site, siteUrl, waLink } from "@/lib/site";
+import { business, pageHead, shareImage, site, siteUrl, waLink, zones } from "@/lib/site";
 import { RegistrationForm } from "@/components/registration-form";
 import type { FormType } from "@/lib/forms";
 const localBusiness = {
@@ -43,8 +43,18 @@ const localBusiness = {
   logo: `${siteUrl}/favicon.png`,
   telephone: "+524172123609",
   sameAs: [site.facebook],
+  legalName: business.legalName,
+  email: business.email,
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    opens: "09:00",
+    closes: "21:00",
+  },
   address: {
     "@type": "PostalAddress",
+    streetAddress: business.street,
+    postalCode: business.postalCode,
     addressLocality: "Acámbaro",
     addressRegion: "Guanajuato",
     addressCountry: "MX",
@@ -287,8 +297,8 @@ function Home() {
           <div className="info-box">
             <ReceiptText size={23} />
             <p>
-              La tarifa base depende de la distancia y las paradas extra. Te cotizamos antes de
-              confirmar.
+              Base $25 MXN en zona Centro, $5 MXN por km extra fuera de zona y $10 MXN por parada
+              extra. Te cotizamos antes de confirmar.
             </p>
           </div>
           <a
@@ -433,8 +443,8 @@ function Home() {
           </div>
           <p className="small plan-note">
             Todos los precios incluyen IVA. Para afiliarte: identificación del responsable, datos
-            del negocio y método para recibir pagos. Te confirmamos el tiempo de alta al revisar tu
-            solicitud.
+            del negocio y método para recibir pagos. El alta toma de 24 a 48 horas hábiles después
+            de completar tu registro y entregar tus datos.
           </p>
         </div>
       </section>
@@ -462,9 +472,10 @@ function Home() {
             </li>
           </ul>
           <p className="small">
-            Requisitos básicos: identificación y datos de contacto, vehículo adecuado y, en
-            motocicleta, licencia vigente y casco. Te confirmaremos cualquier otro requisito antes
-            de darte de alta.
+            Requisitos: ser mayor de edad, INE, licencia de motociclista vigente, casco, moto propia
+            en buen estado, comprobante de domicilio, smartphone con datos y cuenta para recibir
+            pagos. Pago por envío: Zona 1 $18, Zona 2 $22, Zona 3 $28 a $32 MXN, con corte y pago
+            semanal.
           </p>
           <button className="btn btn-primary" onClick={() => setForm("repartidor")}>
             Quiero ser repartidor
@@ -499,24 +510,20 @@ function Home() {
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td>Zona Centro</td>
-                    <td>
-                      Desde <strong>$25 MXN</strong>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Colonias cercanas</td>
-                    <td>Según distancia: cotízalo por WhatsApp</td>
-                  </tr>
-                  <tr>
-                    <td>Otras colonias</td>
-                    <td>Según cobertura: pregúntanos por WhatsApp</td>
-                  </tr>
+                  {zones.map((z) => (
+                    <tr key={z.name}>
+                      <td>{z.name}</td>
+                      <td>
+                        <strong>{z.price}</strong>
+                      </td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
               <p className="small">
-                La tarifa final se confirma según tu dirección. Todos los precios incluyen IVA.
+                La Zona 3 se cotiza según distancia antes de confirmar. Mandados: base $25 MXN en
+                zona Centro, $5 MXN por km extra fuera de zona y $10 MXN por parada extra. Todos los
+                precios incluyen IVA.
               </p>
             </div>
             <div className="service-card">
@@ -579,14 +586,28 @@ function Home() {
           </span>
           <h3>Estamos en Acámbaro.</h3>
           <p>Guanajuato, México</p>
-          <div className="coverage-placeholder">
-            <LocateFixed size={42} />
-            <strong>Zona de servicio: Acámbaro</strong>
-            <p>Mapa de colonias en preparación.</p>
+          <div className="zone-list">
+            {zones.map((z) => (
+              <details key={z.name}>
+                <summary>
+                  <span>
+                    {z.name} · {z.price}
+                  </span>
+                  <ChevronDown size={18} />
+                </summary>
+                <p>{z.note}</p>
+                {z.colonies.length > 0 && (
+                  <ul>
+                    {z.colonies.map((c) => (
+                      <li key={c}>{c}</li>
+                    ))}
+                  </ul>
+                )}
+              </details>
+            ))}
           </div>
-          <p>{pending.colonies ?? "Confirmamos tu colonia por WhatsApp."}</p>
           <p>
-            <Clock size={16} /> {pending.hours ?? "Pregunta el horario de hoy por WhatsApp."}
+            <Clock size={16} /> {business.hours}
           </p>
           <a
             className="text-link"
@@ -655,8 +676,8 @@ function Home() {
               <p>Viajes cortos en Acámbaro con tarifa por zona y distancia antes de confirmar.</p>
               <p className="small">
                 Previsto: conductor verificado, casco para ambos, datos y placas antes de abordar,
-                compartir viaje y ayuda. Un pasajero y equipaje ligero. Las reglas sobre menores,
-                seguro, espera y cancelaciones se publicarán antes del lanzamiento.
+                compartir viaje y ayuda. Equipaje ligero. Menores solo acompañados de un adulto. Las
+                reglas de seguro, espera y cancelaciones se publicarán antes del lanzamiento.
               </p>
               <button className="text-link" onClick={() => setForm("conductor")}>
                 Me interesa ser conductor
@@ -690,19 +711,20 @@ function Home() {
           <CreditCard size={28} />
           <h3>Paga a tu manera.</h3>
           <p>
-            Efectivo y transferencia.
-            <br />
-            ¿Tarjeta? Pregúntanos antes de pedir.
+            Efectivo contra entrega y transferencia. <br /> Tarjeta: próximamente.
           </p>
         </div>
         <div>
           <ReceiptText size={28} />
           <h3>¿Necesitas factura?</h3>
           <p>
-            Solicita la factura de tu compra al local y la de la cuota de servicio a Acámbaro Go.
+            El local factura tu producto; {business.legalName} factura el envío y la cuota de
+            servicio.
           </p>
           <p className="small">
-            Para saber cómo pedirla, escríbenos por WhatsApp. Precios con IVA incluido.
+            Pídela a {business.email} con RFC, razón social, régimen fiscal, uso de CFDI y correo de
+            envío. Se emite en 5 días hábiles, dentro del mismo mes de la compra. Precios con IVA
+            incluido.
           </p>
         </div>
       </section>
@@ -732,7 +754,7 @@ function Home() {
             ],
             [
               "¿Cuánto cuesta el envío?",
-              "Desde $25 MXN en zona Centro. Otras colonias dependen de la distancia y cobertura. La cuota de servicio es fija de $5 MXN por pedido. Todos los precios incluyen IVA.",
+              "Zona 1 Centro $25 MXN, Zona 2 $30 MXN y Zona 3 de $35 a $40 MXN según distancia, cotizada antes de confirmar. La cuota de servicio es fija de $5 MXN por pedido. Todos los precios incluyen IVA.",
             ],
             [
               "¿Cómo afilio mi local?",
@@ -740,11 +762,11 @@ function Home() {
             ],
             [
               "¿Cómo me registro como repartidor?",
-              "Completa “Quiero ser repartidor” con tu nombre, WhatsApp, vehículo y zona. Los requisitos se revisan para dar seguimiento a tu registro.",
+              "Completa “Quiero ser repartidor” con tu nombre, WhatsApp, vehículo y zona. Necesitas ser mayor de edad y tener INE, licencia de motociclista vigente, casco, moto propia, comprobante de domicilio, smartphone y cuenta para recibir pagos.",
             ],
             [
               "¿Qué colonias tienen cobertura?",
-              "Atendemos Acámbaro, Guanajuato. Estamos preparando el listado de colonias. Consulta tu dirección por WhatsApp antes de confirmar.",
+              "La cabecera urbana de Acámbaro: Zonas 1 y 2 con cobertura regular. La Zona 3 solo con cotización previa por WhatsApp. Revisa las colonias en la sección de cobertura.",
             ],
             [
               "¿Necesito compartir mi ubicación?",
@@ -756,15 +778,15 @@ function Home() {
             ],
             [
               "¿Qué formas de pago hay?",
-              "Efectivo y transferencia. Si quieres pagar con tarjeta, pregunta primero. Confirma los datos de pago y disponibilidad con soporte.",
+              "Efectivo contra entrega y transferencia. El pago con tarjeta estará disponible próximamente.",
             ],
             [
               "¿Cómo solicito factura?",
-              "La factura de productos se solicita al local. La factura de cuota de servicio se solicita a Acámbaro Go: escríbenos por WhatsApp y te indicamos los datos necesarios.",
+              `El local factura el producto. El envío y la cuota de servicio los factura ${business.legalName}: escribe a ${business.email} con RFC, razón social, régimen fiscal, uso de CFDI y correo de envío. Se emite en 5 días hábiles, dentro del mismo mes de la compra.`,
             ],
             [
               "¿Puedo cancelar un pedido?",
-              "Solicita la cancelación a soporte. Antes de iniciar preparación o despacho puede ser sin costo. Si ya se preparó o salió, se revisan costos informados y estado del pedido. Si procede un reembolso, te informamos importe, medio y plazo. Consulta la política de cancelaciones.",
+              "Sí. Sin costo mientras el local no haya empezado a preparar. Si ya se preparó, se cobra el producto, y el envío solo si el repartidor ya salió. Los reembolsos se hacen por transferencia en 3 a 5 días hábiles.",
             ],
           ].map(([q, a]) => (
             <details key={q}>
@@ -800,18 +822,14 @@ function Home() {
                 Acámbaro Go en Facebook
                 <ArrowUpRight size={16} />
               </a>
-              {pending.contactEmail && (
-                <a href={`mailto:${pending.contactEmail}`}>
-                  <Mail size={21} />
-                  {pending.contactEmail}
-                </a>
-              )}
-              {pending.hours && (
-                <span>
-                  <Clock size={21} />
-                  {pending.hours}
-                </span>
-              )}
+              <a href={`mailto:${business.email}`}>
+                <Mail size={21} />
+                {business.email}
+              </a>
+              <span>
+                <Clock size={21} />
+                {business.hours}
+              </span>
             </div>
           </div>
           <div className="contact-panel">

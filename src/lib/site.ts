@@ -8,22 +8,92 @@ export const site = {
   facebook: "https://www.facebook.com/acambarogo",
 };
 
-/**
- * Datos del negocio que faltan por confirmar. Al llenar un valor (entre comillas)
- * aparece en el sitio y en los documentos legales; mientras sea null se muestra
- * un texto neutro. No inventar datos.
- */
-export const pending: Record<
-  "legalName" | "legalAddress" | "privacyEmail" | "contactEmail" | "hours" | "colonies",
-  string | null
-> = {
-  legalName: null,
-  legalAddress: null,
-  privacyEmail: null,
-  contactEmail: null,
-  hours: null,
-  colonies: null,
+/** Datos confirmados por el dueño (23 de diciembre de 2026). No inventar datos. */
+export const business = {
+  legalName: "Proteus Digital Media",
+  rfc: "PDM200828LC2",
+  street: "Av. San Antonio 207, Col. San Isidro",
+  postalCode: "38670",
+  legalAddress: "Av. San Antonio 207, Col. San Isidro, CP 38670, Acámbaro, Guanajuato, México",
+  email: "proteusdigital@yandex.com",
+  hours: "Lunes a domingo, de 9:00 a 21:00",
 };
+
+/** Cobertura y tarifas. Edita aquí las colonias de cada zona. */
+export const zones: { name: string; price: string; note: string; colonies: string[] }[] = [
+  {
+    name: "Zona 1 · Centro",
+    price: "$25 MXN",
+    note: "Cobertura regular",
+    colonies: [
+      "Acámbaro Centro",
+      "Guadalupe Victoria",
+      "Independencia",
+      "Chicoazen",
+      "Bellavista",
+      "Catalina Gómez de Larrondo",
+      "Río Blanco",
+      "Loma Bonita",
+      "El Vergel",
+      "El Mirador",
+      "Valle de Acámbaro",
+      "Las Arboledas",
+      "Villas del Sol",
+      "Real del Puente",
+      "La Vega del Socorro",
+      "Las Flores",
+    ],
+  },
+  {
+    name: "Zona 2 · Cercanas",
+    price: "$30 MXN",
+    note: "Cobertura regular",
+    colonies: [
+      "San Isidro 1 y 2",
+      "Benjamín Méndez",
+      "Girasoles",
+      "Guadalupe",
+      "Solidaridad Ferrocarrilera",
+      "Universo",
+      "22 de Marzo",
+      "El Capulín",
+      "La Cima",
+      "Vista Alegre",
+      "Vista Hermosa",
+      "Camelinas",
+      "Camelinas II",
+      "Agrícola Oriental",
+      "Jacarandas",
+      "Enrique Velasco Ibarra",
+      "22 de Abril",
+      "Everardo Morales",
+      "06 de Abril",
+      "Emilio Carranza",
+      "El Derramadero",
+      "Campamento FF.CC.",
+      "Paraíso Dorado",
+      "Pedregal de los Álamos",
+      "Los Sauces",
+      "La Laja",
+      "Las Águilas",
+      "Los Pinos",
+      "Los Laureles",
+      "Los Balcones",
+      "Lomas Verdes",
+      "Loma Dorada",
+      "Luis Echeverría",
+      "Las Malayas",
+      "Rancho Grande",
+      "La Cantera",
+    ],
+  },
+  {
+    name: "Zona 3 · Alejadas",
+    price: "$35 a $40 MXN",
+    note: "Resto de la periferia urbana y comunidades cercanas, solo con cotización previa por WhatsApp. No hay cobertura regular.",
+    colonies: [],
+  },
+];
 
 export function waLink(text?: string) {
   const base = `https://wa.me/${site.whatsapp}`;

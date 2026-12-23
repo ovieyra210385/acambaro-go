@@ -1,12 +1,13 @@
-import { pending, site } from "./site";
+import { business, site, zones } from "./site";
 
 const wa = `WhatsApp ${site.phoneDisplay}`;
-const responsible = pending.legalName
-  ? `Acámbaro Go, operado por ${pending.legalName}`
-  : "Acámbaro Go (el nombre o razón social del responsable se publicará antes del lanzamiento)";
-const address =
-  pending.legalAddress ?? "Acámbaro, Guanajuato, México (domicilio completo por publicar)";
-const privacyChannel = pending.privacyEmail ? `el correo ${pending.privacyEmail} o ${wa}` : wa;
+const responsible = `${business.legalName} (RFC ${business.rfc}), que opera Acámbaro Go`;
+const address = business.legalAddress;
+const privacyChannel = `el correo ${business.email}`;
+const invoicing = `El local factura el producto. ${business.legalName} factura el envío y la cuota de servicio: solicítalo al correo ${business.email} con tu RFC, razón social, régimen fiscal, uso de CFDI y correo de envío. La factura se emite en un plazo de 5 días hábiles, dentro del mismo mes de la compra, así que pídela con tiempo.`;
+const rates = `${zones.map((z) => `${z.name}: ${z.price}`).join("; ")} (la Zona 3 se cotiza según distancia antes de confirmar)`;
+const errands =
+  "Mandados: base de $25 MXN en zona Centro, $5 MXN por kilómetro extra fuera de zona y $10 MXN por parada extra, siempre cotizados antes de confirmar.";
 
 export const legalContent: Record<
   string,
@@ -23,7 +24,7 @@ export const legalContent: Record<
       ],
       [
         "Datos que recabamos",
-        "Recabamos nombre, teléfono o WhatsApp, correo cuando lo proporcionas, dirección de entrega, datos del negocio y datos de registro de repartidores y conductores. Para la operación prevista también podremos tratar ubicación, datos del vehículo e identificación necesarios para la verificación. No envíes información sensible en el formulario de contacto.",
+        `Recabamos nombre, teléfono o WhatsApp, correo cuando lo proporcionas, dirección de entrega, datos del negocio y datos de registro de repartidores y conductores. Para facturar pedimos RFC, razón social, régimen fiscal, uso de CFDI y correo. A repartidores se les pide además INE, licencia de motociclista, comprobante de domicilio y cuenta para recibir pagos. Para la operación prevista también podremos tratar ubicación y datos del vehículo. No envíes documentos ni información sensible en los formularios.`,
       ],
       [
         "Para qué los usamos",
@@ -74,7 +75,7 @@ export const legalContent: Record<
       ],
       [
         "Edad y registro",
-        "El uso requiere 18 años o autorización del padre, madre o tutor. Cuando exista registro en la app, debes proporcionar datos veraces, mantenerlos actualizados y proteger tus credenciales. No suplantes identidades ni uses datos ajenos sin autorización.",
+        `El servicio es para personas mayores de 18 años. Las personas menores solo pueden usarlo con autorización de su padre, madre o tutor. Debes proporcionar datos veraces, mantenerlos actualizados y no usar datos ajenos sin autorización.`,
       ],
       [
         "Pedidos y mandados",
@@ -82,16 +83,17 @@ export const legalContent: Record<
       ],
       [
         "Precios y pagos",
-        `Los productos mantienen el precio de mostrador. El envío por zona inicia desde $25 MXN en zona Centro y la cuota de servicio es fija de $5 MXN por pedido. Todos los precios mostrados incluyen IVA. El total se informa antes de confirmar. Se contempla efectivo y transferencia; cualquier otro medio y los datos para pagar se confirman antes del pedido.`,
+        `Los productos mantienen el precio de mostrador. Envío por zona: ${rates}. La cuota de servicio es fija de $5 MXN por pedido. ${errands} Todos los precios incluyen IVA y el total se informa antes de confirmar. Se paga en efectivo contra entrega o por transferencia; el pago con tarjeta estará disponible próximamente.`,
       ],
       [
         "Entrega y ubicación",
-        `Los tiempos son estimados y dependen de preparación, disponibilidad, tráfico, distancia y clima. Puedes dar permiso de ubicación o escribir tu dirección. La ubicación se comparte solo con quien atiende el pedido, no para publicidad; el seguimiento es únicamente durante el servicio. La cobertura y el horario se confirman al pedir.`,
+        `Los tiempos son estimados y dependen de preparación, disponibilidad, tráfico, distancia y clima. Al lanzamiento la cobertura regular es la cabecera urbana de Acámbaro (Zonas 1 y 2); la Zona 3 requiere cotización previa. Atención y soporte: ${business.hours}. Puedes dar permiso de ubicación o escribir tu dirección. La ubicación se comparte solo con quien atiende el pedido, no para publicidad, y el seguimiento es únicamente durante el servicio.`,
       ],
       [
         "Cancelaciones y reembolsos",
-        `Solicita la cancelación por ${wa}. Las condiciones dependen del estado del pedido; consulta la política de cancelaciones y devoluciones. Cualquier cargo se informa antes de contratar. No se limitan tus derechos legales.`,
+        `Puedes cancelar sin costo mientras el local no haya empezado a preparar tu pedido. Las demás condiciones están en la política de cancelaciones y devoluciones. No se limitan tus derechos legales.`,
       ],
+      ["Facturación", `${invoicing}`],
       [
         "Responsabilidades",
         "El local responde por calidad, preparación, menú y facturación de su compra; el repartidor, por el trato y entrega según lo acordado; la plataforma, por su intermediación, cuotas y soporte. El cliente proporciona dirección correcta y facilita recepción y pago. Cualquier limitación se aplica solo dentro de lo permitido por la ley.",
@@ -106,7 +108,7 @@ export const legalContent: Record<
       ],
       [
         "Cambios y jurisdicción",
-        `Los cambios se publican aquí con su fecha de vigencia. Aplica la legislación mexicana, incluida la Ley Federal de Protección al Consumidor, y son competentes las autoridades y tribunales del estado de Guanajuato, sin afectar la competencia de la PROFECO ni derechos irrenunciables del consumidor. Responsable: ${responsible}. Domicilio: ${address}.`,
+        `Los cambios se publican aquí con su fecha de vigencia. Aplica la legislación mexicana, incluida la Ley Federal de Protección al Consumidor, y son competentes las autoridades y tribunales del estado de Guanajuato, sin afectar la competencia de la PROFECO ni derechos irrenunciables del consumidor. Responsable: ${responsible}. Domicilio: ${address}. Contacto: ${business.email}.`,
       ],
     ],
   },
@@ -121,7 +123,7 @@ export const legalContent: Record<
       ],
       [
         "Alta y requisitos",
-        `El registro es gratuito. Se requiere identificación del responsable, datos del negocio, dirección, horarios, menú y cuenta o método para recibir pagos. Al revisar tu solicitud te informamos el proceso de verificación y el tiempo de alta. No envíes documentos de identidad por el formulario inicial; te indicaremos un canal adecuado.`,
+        `El registro es gratuito. Se requiere identificación del responsable, datos del negocio, dirección, horarios, menú y cuenta o método para recibir pagos. El alta toma de 24 a 48 horas hábiles después de completar el registro y entregar los datos. No envíes documentos de identidad por el formulario inicial; te indicaremos un canal adecuado.`,
       ],
       [
         "Planes opcionales",
@@ -133,7 +135,7 @@ export const legalContent: Record<
       ],
       [
         "Pagos y facturación",
-        `El método, calendario de liquidación y comprobantes de venta se acuerdan por escrito con cada local antes de recibir pedidos. La plataforma factura sus propios servicios opcionales; solicítalo por ${wa}. No se deduce comisión de la venta.`,
+        `El local recibe el 100% de su venta, sin comisión. Si el cliente paga en efectivo, el repartidor entrega al local el monto del producto al cierre del día; si paga por transferencia, el pago del producto va directo a la cuenta del local. La plataforma solo retiene la cuota de servicio y su margen del envío, liquidados en el corte semanal. ${invoicing}`,
       ],
       [
         "Datos, baja y cambios",
@@ -152,11 +154,11 @@ export const legalContent: Record<
       ],
       [
         "Requisitos",
-        `Identificación, datos de contacto y vehículo adecuado; para motocicleta, licencia vigente y casco. Debes proporcionar datos veraces y cumplir las normas de tránsito. Cualquier verificación adicional se informa antes del alta.`,
+        `Ser mayor de edad y contar con INE, licencia de motociclista vigente, casco, moto propia en buen estado, comprobante de domicilio, smartphone con datos y cuenta para recibir pagos. Debes proporcionar datos veraces y cumplir las normas de tránsito.`,
       ],
       [
         "Pago por envío",
-        `El pago por envío se comunica antes de que aceptes. El monto, calendario y forma de pago y los gastos a cargo de cada parte se acuerdan por escrito antes de iniciar. No se prometen ingresos.`,
+        `Pago por envío según la zona: Zona 1, $18 MXN; Zona 2, $22 MXN; Zona 3, de $28 a $32 MXN. El corte y el pago son semanales. No se prometen ingresos.`,
       ],
       [
         "Entrega y trato",
@@ -179,11 +181,11 @@ export const legalContent: Record<
     sections: [
       [
         "Antes de preparar o iniciar",
-        `Puedes cancelar sin costo antes de que el local comience a preparar y antes de que inicie el mandado o despacho. Pídelo por ${wa}; te confirmaremos el estado del pedido y la cancelación.`,
+        `Puedes cancelar sin costo siempre que el local aún no haya empezado a preparar tu pedido. Pídelo por ${wa}; te confirmaremos el estado del pedido y la cancelación.`,
       ],
       [
         "Pedido preparado o en camino",
-        `Si ya se preparó, compró o salió, revisamos los costos efectivamente generados y las condiciones que te informamos antes de confirmar. No hay cargos automáticos.`,
+        `Si el pedido ya se preparó, se cobra el producto. El envío solo se cobra si el repartidor ya salió.`,
       ],
       [
         "Producto equivocado o en mal estado",
@@ -191,7 +193,7 @@ export const legalContent: Record<
       ],
       [
         "Reembolsos",
-        `Cuando procedan, te informamos el importe, medio de devolución y plazo. Los tiempos que dependan de bancos pueden variar.`,
+        `Cuando procedan, los reembolsos se hacen por transferencia en un plazo de 3 a 5 días hábiles.`,
       ],
       [
         "Mandados y servicios futuros",
@@ -199,7 +201,7 @@ export const legalContent: Record<
       ],
       [
         "Reclamos y seguimiento",
-        `Atención: ${responsible}, ${wa}. Cada reclamo se atiende según sus circunstancias y la Ley Federal de Protección al Consumidor; también puedes acudir a la PROFECO. La factura de productos corresponde al local y la de la cuota de servicio a la plataforma.`,
+        `Atención: ${responsible}. ${wa} o ${business.email}, ${business.hours.toLowerCase()}. Cada reclamo se atiende según sus circunstancias y la Ley Federal de Protección al Consumidor; también puedes acudir a la PROFECO. ${invoicing}`,
       ],
     ],
   },
@@ -222,7 +224,7 @@ export const legalContent: Record<
       ],
       [
         "Reglas de viaje",
-        `Un pasajero por viaje y equipaje ligero, sin superar la capacidad segura de la motocicleta. Las reglas sobre menores de edad se publicarán antes del lanzamiento, conforme a la normativa vigente.`,
+        `Equipaje ligero, sin superar el número de personas que permite la ley ni la capacidad segura de la motocicleta. Las personas menores de edad solo podrán viajar acompañadas de un adulto, siempre que la ley y la capacidad de la moto lo permitan.`,
       ],
       [
         "Tarifas y cancelaciones",
