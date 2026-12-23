@@ -30,6 +30,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { business, pageHead, shareImage, site, siteUrl, waLink, zones } from "@/lib/site";
+import { ColonySearch } from "@/components/colony-search";
 import { RegistrationForm } from "@/components/registration-form";
 import type { FormType } from "@/lib/forms";
 const localBusiness = {
@@ -62,13 +63,20 @@ const localBusiness = {
   areaServed: { "@type": "City", name: "Acámbaro, Guanajuato, México" },
 };
 export const Route = createFileRoute("/")({
-  head: () => ({
-    ...pageHead(
+  head: () => {
+    const headData = pageHead(
       "Delivery en Acámbaro: comida a domicilio y mandados",
       "Delivery en Acámbaro, Gto.: comida a domicilio y mandados. Mismo precio que en el local, envío desde $25 MXN. Pide por WhatsApp.",
-    ),
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(localBusiness) }],
-  }),
+    );
+    return {
+      ...headData,
+      links: [
+        ...headData.links,
+        { rel: "preload", as: "image", href: "/images/hero.webp", type: "image/webp" },
+      ],
+      scripts: [{ type: "application/ld+json", children: JSON.stringify(localBusiness) }],
+    };
+  },
   component: Home,
 });
 function Intro({ tag, title, children }: { tag: string; title: ReactNode; children?: ReactNode }) {
@@ -129,9 +137,12 @@ function Home() {
           <div className="hero-visual">
             <div className="hero-photo">
               <img
-                src="/images/hero.jpeg"
+                src="/images/hero.webp"
                 alt="Repartidor entregando un pedido a una vecina en una calle de pueblo mexicano"
+                width={1200}
+                height={675}
                 fetchPriority="high"
+                decoding="sync"
               />
             </div>
             <span className="photo-label">
@@ -234,7 +245,9 @@ function Home() {
             <img
               loading="lazy"
               decoding="async"
-              src="/images/familia.jpeg"
+              src="/images/familia.webp"
+              width={1200}
+              height={675}
               alt="Familia compartiendo comida y consultando su pedido"
             />
           </div>
@@ -315,7 +328,9 @@ function Home() {
           <img
             loading="lazy"
             decoding="async"
-            src="/images/mandados.jpeg"
+            src="/images/mandados.webp"
+            width={1200}
+            height={675}
             alt="Repartidor con compras y mandados en una calle mexicana"
           />
           <span className="image-caption">Del mercado a tu casa. Así de local.</span>
@@ -326,9 +341,11 @@ function Home() {
           <div className="split-section">
             <div className="editorial-image">
               <img
-                src="/images/locales.jpeg"
+                src="/images/locales.webp"
                 loading="lazy"
                 decoding="async"
+                width={1200}
+                height={675}
                 alt="Una cocinera preparando un pedido en su fonda"
               />
             </div>
@@ -484,9 +501,11 @@ function Home() {
         </div>
         <div className="editorial-image">
           <img
-            src="/images/repartidores.jpeg"
+            src="/images/repartidores.webp"
             loading="lazy"
             decoding="async"
+            width={1200}
+            height={675}
             alt="Repartidor junto a su motocicleta y caja de entrega"
           />
         </div>
@@ -496,6 +515,7 @@ function Home() {
           <Intro tag="CUENTAS CLARAS, SIEMPRE" title="Sabes lo que pagas.">
             El precio de tu compra + envío por zona + $5 de servicio. Así de transparente.
           </Intro>
+          <ColonySearch />
           <div className="rates-grid">
             <div className="rate-table">
               <div className="rate-table-title">
@@ -777,9 +797,11 @@ function Home() {
         <div className="coming-grid">
           <article className="taxi-card">
             <img
-              src="/images/mototaxi.jpeg"
+              src="/images/mototaxi.webp"
               loading="lazy"
               decoding="async"
+              width={1200}
+              height={675}
               alt="Ilustración del futuro servicio de moto-taxi"
             />
             <div>

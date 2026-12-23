@@ -150,3 +150,36 @@ body{overflow-x:clip}
 .whatsapp-floating{bottom:max(18px,env(safe-area-inset-bottom))}
 @media(max-width:900px){.app-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.app-section{padding:52px 0}.app-cta-bar{flex-direction:column;align-items:stretch}.app-stores-inline{flex-direction:column}.app-stores-inline span{justify-content:center}}
+
+/* Buscador instantáneo de colonias y tarifas */
+.colony-search{background:var(--background);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:24px}
+.colony-search-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px}
+.colony-search-head svg{color:var(--brand-bright);flex-shrink:0;margin-top:2px}
+.colony-search-head h3{font-size:16px;color:var(--brand);margin-bottom:3px}
+.colony-search-head p{font-size:13px;line-height:1.6;color:var(--muted-foreground)}
+.colony-search-field{position:relative;display:flex;align-items:center}
+.colony-search-icon{position:absolute;left:15px;color:var(--muted-foreground);pointer-events:none}
+.colony-search-field input{width:100%;min-height:48px;border:1px solid var(--input);border-radius:10px;background:var(--cream);color:var(--foreground);padding:12px 46px 12px 44px;font-size:15px;transition:border-color .15s,background .15s}
+.colony-search-field input::placeholder{color:var(--muted-foreground)}
+.colony-search-field input:focus{outline:none;border-color:var(--ring);background:var(--background);box-shadow:0 0 0 3px color-mix(in oklch,var(--ring) 20%,transparent)}
+.colony-search-field input::-webkit-search-cancel-button{display:none}
+.colony-search-clear{position:absolute;right:6px;width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:var(--muted-foreground)}
+.colony-search-clear:hover{background:var(--secondary);color:var(--brand)}
+.colony-search-results{margin-top:14px}
+.colony-search-hint{font-size:13px;line-height:1.6;color:var(--muted-foreground)}
+.colony-match-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.colony-match-card{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;border:1px solid var(--border);border-radius:11px;background:var(--cream)}
+.colony-match-info{min-width:0}
+.colony-match-title{display:flex;align-items:center;gap:8px;color:var(--brand);font-size:14px}
+.colony-match-title svg{color:var(--brand-bright);flex-shrink:0}
+.colony-match-meta{display:block;font-size:12px;color:var(--muted-foreground);margin:4px 0 0 25px}
+.colony-match-action{display:flex;align-items:center;gap:14px;flex-shrink:0}
+.colony-match-price{text-align:right;white-space:nowrap}
+.colony-match-price strong{display:block;font-size:16px;color:var(--brand);line-height:1.2}
+.colony-match-price small{display:block;font-size:11px;color:var(--muted-foreground)}
+.colony-match-btn{min-height:44px;padding:10px 14px;font-size:13px;white-space:nowrap}
+.colony-fallback-card{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 18px;border-radius:11px;background:var(--orange-soft);border:1px solid color-mix(in oklch,var(--primary) 22%,transparent)}
+.colony-fallback-card strong{display:block;font-size:14px;color:var(--brand);margin-bottom:4px}
+.colony-fallback-card p{font-size:13px;line-height:1.6;color:var(--muted-foreground)}
+.colony-fallback-card .btn{white-space:nowrap;flex-shrink:0}
+@media(max-width:680px){.colony-search{padding:18px}.colony-match-card,.colony-fallback-card{flex-direction:column;align-items:stretch}.colony-match-action{justify-content:space-between}.colony-match-price{text-align:left}.colony-fallback-card .btn{width:100%}}
