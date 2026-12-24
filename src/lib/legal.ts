@@ -123,7 +123,7 @@ export const legalContent: Record<
       ],
     ],
   },
-  "terminos-establecimientos comerciales": {
+  "terminos-locales": {
     title: "Términos para establecimientos afiliados",
     intro:
       "Tu negocio, tus precios. Condiciones base de afiliación; las particulares se acuerdan por escrito antes de contratar.",
