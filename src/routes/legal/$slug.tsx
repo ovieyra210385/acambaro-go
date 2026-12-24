@@ -41,10 +41,13 @@ function LegalPage() {
         <section key={title}>
           <h2>{title}</h2>
           <p>{text}</p>
+          {title === "Analítica del sitio" && (
+            <p><a href="https://lovable.dev/privacy" target="_blank" rel="noreferrer">Política de privacidad de Lovable</a></p>
+          )}
         </section>
       ))}
       <p className="legal-note">
-        Última actualización: 23 de diciembre de 2026. Dudas: {business.email} o{" "}
+        Última actualización: {content.updatedAt ?? "23 de diciembre de 2026"}. Dudas: {business.email} o{" "}
         <a href={waLink()} target="_blank" rel="noreferrer">
           WhatsApp {site.phoneDisplay}
         </a>

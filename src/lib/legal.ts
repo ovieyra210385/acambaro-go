@@ -12,10 +12,11 @@ const errands =
 
 export const legalContent: Record<
   string,
-  { title: string; intro: string; sections: [string, string][] }
+  { title: string; intro: string; updatedAt?: string; sections: [string, string][] }
 > = {
   "aviso-de-privacidad": {
     title: "Aviso de privacidad",
+    updatedAt: "24 de diciembre de 2026",
     intro:
       "Cómo tratamos tus datos personales, conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares publicada el 20 de marzo de 2025.",
     sections: [
@@ -25,7 +26,7 @@ export const legalContent: Record<
       ],
       [
         "Datos que recabamos",
-        `Recabamos nombre, teléfono o WhatsApp, correo cuando lo proporcionas, dirección de entrega, datos del negocio y datos de registro de repartidores y conductores. Para facturar pedimos RFC, razón social, régimen fiscal, uso de CFDI y correo. A repartidores se les pide además INE, licencia de motociclista, comprobante de domicilio y cuenta para recibir pagos. Para la operación prevista también podremos tratar ubicación y datos del vehículo. No envíes documentos ni información sensible en los formularios.`,
+        `Recabamos nombre, teléfono o WhatsApp, correo electrónico (incluyendo el vinculado cuando inicias sesión con Google), dirección de entrega, datos del negocio y datos de registro de repartidores y conductores. En la app también se prevé tratar el identificador de notificaciones del dispositivo (FCM) y las fotografías que selecciones voluntariamente para evidencia de entrega o catálogo del menú. Para facturar pedimos RFC, razón social, régimen fiscal, uso de CFDI y correo. A repartidores y conductores se les pide además INE, licencia de motociclista, comprobante de domicilio y cuenta para recibir pagos. Para la operación en la app se prevé tratar ubicación en primer plano y datos del vehículo. Los pagos con tarjeta, cuando estén disponibles, serán procesados directamente por la pasarela integrada (Mercado Pago o Stripe); Acámbaro Go no almacenará los datos completos de tu tarjeta. No envíes documentos ni información sensible en los formularios del sitio.`,
       ],
       [
         "Para qué los usamos",
@@ -33,11 +34,11 @@ export const legalContent: Record<
       ],
       [
         "Tu ubicación y tu control",
-        "En la app prevista se solicitará permiso para mostrar locales cercanos, calcular envío por zona y distancia, asignar repartidor, precisar la entrega y dar seguimiento en tiempo real. Si lo niegas, podrás ingresar tu dirección manualmente. El sitio informativo actual no solicita ni rastrea tu ubicación. La ubicación del repartidor solo se compartirá con el cliente durante un pedido activo; fuera de servicio no se rastreará. Puedes desactivar el permiso en tu teléfono y ejercer derechos ARCO sobre estos datos.",
+        "En la app Acámbaro Go se prevé solicitar permiso de ubicación en primer plano (nunca en segundo plano) para mostrar locales cercanos, fijar puntos de recolección o entrega, calcular envío por zona y distancia, asignar repartidor o conductor y brindar seguimiento en tiempo real. Si lo niegas, podrás ingresar tu dirección manualmente. La ubicación del repartidor o conductor solo se compartirá con el cliente durante un pedido o viaje activo; fuera de servicio no se rastreará. Puedes desactivar el permiso en cualquier momento desde la configuración de tu teléfono y ejercer derechos ARCO sobre estos datos. El sitio informativo actual no solicita ni rastrea tu ubicación.",
       ],
       [
         "Con quién se comparte",
-        `Solo se comparten los datos necesarios con el local, repartidor o conductor que atienda tu pedido o viaje, y con los proveedores que permiten operar el servicio. La ubicación no se vende ni se comparte para publicidad. Podrán existir transferencias requeridas por autoridades o permitidas sin consentimiento por la ley. Las solicitudes del sitio se guardan en nuestra base de datos en Supabase y generan una notificación por correo al responsable para atenderlas. Si escribes por WhatsApp o Facebook, esas empresas tratan tus datos según sus propias políticas.`,
+        `Solo se comparten los datos necesarios con el local, repartidor o conductor que atienda tu pedido o viaje, y con los proveedores que permiten operar el servicio. La ubicación no se vende ni se comparte para publicidad. Podrán existir transferencias requeridas por autoridades o permitidas sin consentimiento por la ley. Las solicitudes del sitio se guardan en Lovable Cloud y se usan para generar una notificación por correo al responsable para atenderlas. Cuando está configurado el envío, Resend recibe el nombre, contacto y detalles de la solicitud para entregar esa notificación. Si escribes por WhatsApp o Facebook, esas empresas tratan tus datos según sus propias políticas. En la app móvil se prevé operar con proveedores de infraestructura y servicios esenciales: autenticación, base de datos y almacenamiento de imágenes, Google Maps (mapas y coordenadas), Firebase Cloud Messaging (notificaciones de pedidos y viajes) y Mercado Pago / Stripe (procesamiento de pagos). Acámbaro Go no autoriza el uso de los datos que comparte con estos proveedores para fines publicitarios propios de ellos; cada proveedor aplica también su propia política de privacidad.`,
       ],
       [
         "Conservación y seguridad",
@@ -48,12 +49,20 @@ export const legalContent: Record<
         `Puedes solicitar acceso, rectificación, cancelación u oposición, revocar tu consentimiento y limitar el uso de tus datos por ${privacyChannel}. Incluye tu nombre, un medio para responderte, el derecho que quieres ejercer, los datos para localizar tu información y un documento que acredite tu identidad o representación (pregunta cómo entregarlo de forma segura). Responderemos en un máximo de 20 días hábiles y, si procede, lo haremos efectivo en los 15 días hábiles siguientes; la ley permite ampliar cada plazo una vez. El trámite es gratuito. Si no estás conforme con la respuesta o no la recibes, puedes acudir a la Secretaría Anticorrupción y Buen Gobierno en los plazos que marca la ley.`,
       ],
       [
+        "Eliminación de cuenta y datos",
+        "Puedes solicitar la eliminación de tu cuenta y datos escribiendo a proteusdigital@yandex.com. En la app se prevé habilitar esta solicitud directamente en Perfil > Eliminar mi cuenta. Al confirmar la eliminación, tu cuenta de acceso se elimina de forma permanente y tus datos personales se borran o anonimizan, conservando únicamente los registros que debamos mantener por obligaciones fiscales o prevención de fraude conforme a la ley.",
+      ],
+      [
         "Analítica del sitio",
-        "Contamos estadísticas básicas de todas las visitas: páginas visitadas, tiempo en página, velocidad y errores, independientemente de la elección en el aviso. Esta medición no usa cookies ni identifica a las personas. Se registran también origen de la visita, país, navegador, sistema operativo y tipo de dispositivo. Los datos detallados se conservan 90 días y los resúmenes diarios un año.",
+        "Contamos estadísticas básicas de todas las visitas: páginas visitadas, tiempo en página, velocidad y errores, independientemente de la elección en el aviso. Esta medición no usa cookies, no almacena nada en tu dispositivo, no conserva direcciones IP ni identifica a las personas. Lovable recopila estos datos para nosotros; su política de privacidad explica cómo los trata. Se registran también origen de la visita, país, navegador, sistema operativo y tipo de dispositivo. Los datos detallados se conservan 90 días y los resúmenes diarios un año.",
       ],
       [
         "Tus elecciones de medición",
-        "Donde solicitamos permiso antes, solo registramos clics después de aceptar. En otros lugares se registran hasta que rechazas. Si tu navegador envía una señal de Control de Privacidad Global, no se registran estos clics. La elección se guarda en tu navegador durante 6 meses después de rechazar y 12 meses después de aceptar. Puedes cambiarla en “Configuración de cookies”, al pie del sitio.",
+        "En este sitio solicitamos permiso a todas las personas: solo registramos clics después de aceptar. Si tu navegador envía una señal de Control de Privacidad Global, no se registran estos clics. La elección se guarda en tu navegador durante 6 meses después de rechazar y 12 meses después de aceptar. Puedes cambiarla en “Configuración de cookies”, al pie del sitio.",
+      ],
+      [
+        "Tipografía del sitio",
+        "El sitio carga la tipografía Poppins mediante Google Fonts. Al solicitarla, tu navegador comunica a Google tu dirección IP, la dirección solicitada y encabezados técnicos, incluidos el navegador, sistema operativo y la página de origen. Google Fonts no establece ni registra cookies y no utiliza esta información para perfiles o publicidad dirigida. Esta carga es independiente de la analítica de Lovable.",
       ],
       [
         "Cookie necesaria y navegador",
@@ -67,12 +76,13 @@ export const legalContent: Record<
   },
   "terminos-y-condiciones": {
     title: "Términos y condiciones",
+    updatedAt: "24 de diciembre de 2026",
     intro:
-      "Reglas de uso del sitio y de la plataforma Acámbaro Go. Vigentes a partir del 23 de diciembre de 2026.",
+      "Reglas de uso del sitio y de la plataforma Acámbaro Go. Vigentes a partir del 24 de diciembre de 2026.",
     sections: [
       [
         "La plataforma",
-        "Acámbaro Go es una plataforma tecnológica de intermediación entre clientes, locales y repartidores en Acámbaro, Guanajuato. El local ofrece y prepara los productos; el repartidor realiza la entrega. Moto-taxi y membresía Plus son próximamente y no se pueden contratar actualmente. Este sitio recibe solicitudes de afiliación y contacto; no confirma ni cobra pedidos.",
+        "Acámbaro Go es una plataforma tecnológica de intermediación entre clientes, locales, repartidores y conductores en Acámbaro, Guanajuato. El local ofrece y prepara los productos; el repartidor o conductor realiza la entrega o traslado. A través de la app móvil se prevé operar pedidos a locales, mandados, viajes en moto-taxi, la membresía Acámbaro Go Plus y paquetes de Impulso / Socio Go para negocios. Moto-taxi, Plus y los pagos con tarjeta siguen anunciados como próximamente hasta confirmar su disponibilidad. El sitio web informativo recibe solicitudes de afiliación y contacto; no confirma ni cobra pedidos.",
       ],
       [
         "Edad y registro",
@@ -80,11 +90,11 @@ export const legalContent: Record<
       ],
       [
         "Pedidos y mandados",
-        `Por ahora los pedidos y mandados se solicitan y confirman por ${wa}. En la app prevista elegirás un local, sus productos y tu dirección, revisarás el total y confirmarás. La disponibilidad la confirma el local. Los mandados se cotizan por distancia y paradas antes de aceptar. No se realizan encargos ilícitos o que comprometan la seguridad.`,
+        `En la app Acámbaro Go elegirás un local, sus productos o el servicio de mandado o moto-taxi cuando esté disponible, fijarás tu dirección, revisarás el total y confirmarás. La disponibilidad la confirma el local. Los mandados se cotizan por distancia y paradas antes de aceptar. No se realizan encargos o traslados ilícitos ni que comprometan la seguridad. Para solicitar pedidos por el canal actual, soporte adicional o seguimiento de afiliaciones también atendemos en ${wa}.`,
       ],
       [
         "Precios y pagos",
-        `Los productos mantienen el precio de mostrador. Envío por zona: ${rates}. La cuota de servicio es fija de $5 MXN por pedido. ${errands} Todos los precios incluyen IVA y el total se informa antes de confirmar. Se paga en efectivo contra entrega o por transferencia; el pago con tarjeta estará disponible próximamente.`,
+        `Los productos mantienen el precio de mostrador. Envío por zona: ${rates}. La cuota de servicio es fija de $5 MXN por pedido. ${errands} Todos los precios incluyen IVA y el total se informa antes de confirmar. Puedes pagar en efectivo contra entrega o por transferencia; cuando esté disponible el pago con tarjeta, se realizará mediante la pasarela integrada en la app (Mercado Pago o Stripe). Las membresías Acámbaro Go Plus, cuando estén disponibles, tendrán un tope de 4 envíos gratis en pedidos participantes, sujeto a monto mínimo de $120 MXN y exclusión de Zona 3. Las membresías y los paquetes de impulso para locales se activan únicamente tras la confirmación del pago.`,
       ],
       [
         "Entrega y ubicación",
