@@ -38,7 +38,7 @@ export const legalContent: Record<
       ],
       [
         "Con quién se comparte",
-        `Solo se comparten los datos necesarios con el local, repartidor o conductor que atienda tu pedido o viaje, y con los proveedores que permiten operar el servicio. La ubicación no se vende ni se comparte para publicidad. Podrán existir transferencias requeridas por autoridades o permitidas sin consentimiento por la ley. Las solicitudes del sitio se guardan en Lovable Cloud y se usan para generar una notificación por correo al responsable para atenderlas. Cuando está configurado el envío, Resend recibe el nombre, contacto y detalles de la solicitud para entregar esa notificación. Si escribes por WhatsApp o Facebook, esas empresas tratan tus datos según sus propias políticas. En la app móvil operamos con proveedores de infraestructura y servicios esenciales: autenticación, base de datos y almacenamiento de imágenes, Google Maps (mapas y coordenadas), Firebase Cloud Messaging (notificaciones de pedidos y viajes) y Mercado Pago / Stripe (procesamiento de pagos). Acámbaro Go no autoriza el uso de los datos que comparte con estos proveedores para fines publicitarios propios de ellos; cada proveedor aplica también su propia política de privacidad.`,
+        `Solo se comparten los datos necesarios con el establecimiento, repartidor o conductor que atienda tu pedido o viaje, y con los proveedores que permiten operar el servicio. La ubicación no se vende ni se comparte para publicidad. Podrán existir transferencias requeridas por autoridades o permitidas sin consentimiento por la ley. Las solicitudes del sitio se guardan en Lovable Cloud y se usan para generar una notificación por correo al responsable para atenderlas. Cuando está configurado el envío, Resend recibe el nombre, contacto y detalles de la solicitud para entregar esa notificación. Si escribes por WhatsApp o Facebook, esas empresas tratan tus datos según sus propias políticas. En la app móvil operamos con proveedores de infraestructura y servicios esenciales: autenticación, base de datos y almacenamiento de imágenes, Google Maps (mapas y coordenadas), Firebase Cloud Messaging (notificaciones de pedidos y viajes) y Mercado Pago / Stripe (procesamiento de pagos). Acámbaro Go no autoriza el uso de los datos que comparte con estos proveedores para fines publicitarios propios de ellos; cada proveedor aplica también su propia política de privacidad.`,
       ],
       [
         "Conservación y seguridad",
@@ -123,8 +123,8 @@ export const legalContent: Record<
       ],
     ],
   },
-  "terminos-locales": {
-    title: "Términos para locales afiliados",
+  "terminos-establecimientos comerciales": {
+    title: "Términos para establecimientos afiliados",
     intro:
       "Tu negocio, tus precios. Condiciones base de afiliación; las particulares se acuerdan por escrito antes de contratar.",
     sections: [
@@ -219,7 +219,7 @@ export const legalContent: Record<
   "terminos-moto-taxi": {
     title: "Términos del servicio de moto-taxi",
     intro:
-      "PRÓXIMAMENTE. Hoy no se pueden solicitar ni contratar viajes. Estas son las reglas previstas y se completarán antes del lanzamiento.",
+      "Estas son las reglas previstas y se completarán antes del lanzamiento.",
     sections: [
       [
         "Intermediación y disponibilidad",
